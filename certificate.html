@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Certificate of Friendship · Zetech Crew</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📜</text></svg>" />
+<link rel="stylesheet" href="css/style.css" />
+<style>
+  @page { size: landscape; margin: 0; }
+  body { background: var(--navy-900); overflow-x: hidden; }
+  .cert-page { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 120px 20px 80px; background: radial-gradient(circle at center, #101a35 0%, #070c1d 100%); }
+  .cert-actions { margin-bottom: 30px; display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; z-index: 10; }
+  .certificate-wrapper { position: relative; width: 100%; max-width: 1000px; background: #fdfbf7; padding: 20px; border-radius: 4px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(212, 175, 55, 0.3); display: flex; }
+  .cert-border-outer { flex: 1; border: 4px solid #d4af37; padding: 8px; position: relative; display: flex; }
+  .cert-border-inner { flex: 1; border: 2px solid #101a35; padding: 40px 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; position: relative; background: radial-gradient(circle at center, rgba(255,255,255,0.8) 0%, rgba(253,251,247,0) 100%); }
+  .corner { position: absolute; width: 60px; height: 60px; border: 2px solid #d4af37; }
+  .corner-tl { top: 10px; left: 10px; border-right: none; border-bottom: none; }
+  .corner-tr { top: 10px; right: 10px; border-left: none; border-bottom: none; }
+  .corner-bl { bottom: 10px; left: 10px; border-right: none; border-top: none; }
+  .corner-br { bottom: 10px; right: 10px; border-left: none; border-top: none; }
+  .cert-kicker { font-family: var(--sans); font-size: 0.9rem; letter-spacing: 0.5em; text-transform: uppercase; color: #8a6f24; margin-bottom: 10px; }
+  .cert-title { font-family: var(--serif); font-size: clamp(2.5rem, 4.5vw, 4rem); color: #101a35; margin: 0 0 5px; line-height: 1.1; text-transform: uppercase; letter-spacing: 0.05em; }
+  .cert-subtitle { font-family: var(--serif); font-size: 1.2rem; color: #6b5a32; font-style: italic; margin-bottom: 25px; }
+  .cert-presented { font-family: var(--sans); font-size: 0.85rem; letter-spacing: 0.2em; text-transform: uppercase; color: #6b5a32; margin-bottom: 10px; }
+  .cert-names { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 700; margin: 0 0 25px; line-height: 1.2; background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: 0px 1px 2px rgba(0,0,0,0.1); position: relative; }
+  .cert-reason { font-family: var(--sans); font-size: 1.05rem; line-height: 1.8; color: #333; max-width: 700px; margin: 0 auto 40px; }
+  .cert-footer { display: flex; justify-content: space-between; align-items: flex-end; width: 100%; margin-top: 20px; padding: 0 20px; }
+  .cert-sig-block { text-align: center; width: 220px; }
+  .cert-sig-script { font-family: var(--script); font-size: 2.8rem; color: #101a35; margin-bottom: -15px; transform: rotate(-5deg); }
+  .cert-sig-line { border-top: 1px solid #101a35; margin-bottom: 8px; }
+  .cert-sig-name { font-family: var(--serif); font-size: 1rem; color: #101a35; font-weight: 600; margin: 0; }
+  .cert-sig-title { font-family: var(--sans); font-size: 0.75rem; color: #6b5a32; text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; }
+  .cert-seal-wrapper { position: relative; width: 120px; height: 120px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+  .ribbon { position: absolute; width: 35px; height: 100px; background: #101a35; top: 60px; z-index: 1; box-shadow: inset 0 0 10px rgba(0,0,0,0.5); }
+  .ribbon-left { left: 25px; transform: rotate(15deg); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 85%, 0 100%); }
+  .ribbon-right { right: 25px; transform: rotate(-15deg); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 85%, 0 100%); }
+  .cert-seal { position: relative; width: 110px; height: 110px; background: radial-gradient(circle at 30% 30%, #fcf6ba 0%, #bf953f 40%, #aa771c 100%); border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; z-index: 2; box-shadow: 0 10px 20px rgba(0,0,0,0.3), inset 0 0 15px rgba(255,255,255,0.4), inset 0 0 0 4px #d4af37, inset 0 0 0 6px #aa771c; }
+  .cert-seal::before { content: ''; position: absolute; inset: -5px; border-radius: 50%; background: repeating-conic-gradient(#bf953f 0 5deg, transparent 5deg 10deg); z-index: -1; }
+  .cert-seal span { font-family: var(--serif); font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; line-height: 1.2; text-align: center; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+  .cert-seal .seal-year { font-size: 1.2rem; margin-top: 2px; letter-spacing: 0.05em; }
+  @media print { body { background: #fff; margin: 0; padding: 0; overflow: visible; } .nav, .cert-actions, #stars, .progress-bar { display: none !important; } .cert-page { padding: 0; min-height: auto; background: none; } .certificate-wrapper { box-shadow: none; max-width: 100%; width: 100%; border-radius: 0; padding: 20px; -webkit-print-color-adjust: exact; print-color-adjust: exact; } .cert-border-inner { padding: 40px; background: none; } }
+  @media (max-width: 900px) { .cert-border-inner { padding: 30px 20px; } .cert-footer { flex-direction: column; align-items: center; gap: 30px; } .cert-seal-wrapper { order: -1; margin-bottom: 0; } .cert-names { font-size: 2.2rem; } }
+</style>
+</head>
+<body data-page="certificate">
+
+  <div class="progress-bar"><span id="progress"></span></div>
+  <canvas id="stars" aria-hidden="true"></canvas>
+<header class="nav">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">JN</span>
+    <span class="brand-text">John Ndegwa<em>Macharia</em></span>
+  </a>
+  <!--THE HAMBUGER BUTTON-->
+  <button class="humberger" id="humbeger" aria-label="Toggle-menu">
+    <span></span>
+    <span></span>
+  </button>
+  <!--Add id="nav-menu"TO THE NAV-->
+  <nav id="nav-menu">
+    <a href="index.html">Tribute</a>
+    <a href="journey.html">Journey</a>
+    <a href="crew-code.html">Crew Code</a>
+    <a href="next-chapter.html">Next Chapter</a>
+    <a href="inside-joke.html">Inside Jokes</a>
+    <a href="connect.html">Connect</a>
+    <a href="certificate.html" class="nav-cta" style="background:transparent; border: 1px solid var(--gold); color: var(--gold-soft)!important;">🏆 Certificate</a>
+  </nav>
+</header>
+
+  <main class="cert-page">
+    <div class="cert-actions">
+      <button onclick="window.print()" class="btn btn-gold" style="box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);">🖨️ Print / Save as PDF</button>
+      <a href="letter.html" class="btn btn-ghost">← Back to Letter</a>
+    </div>
+
+    <div class="certificate-wrapper">
+      <div class="cert-border-outer">
+        <div class="cert-border-inner">
+          <div class="corner corner-tl"></div>
+          <div class="corner corner-tr"></div>
+          <div class="corner corner-bl"></div>
+          <div class="corner corner-br"></div>
+
+          <p class="cert-kicker">Zetech University · Class of 2026</p>
+          <h1 class="cert-title">Certificate</h1>
+          <p class="cert-subtitle">of True Friendship & Brotherhood</p>
+          <p class="cert-presented">Proudly presented to</p>
+          <h2 class="cert-names">My Zetech Crew</h2>
+
+          <p class="cert-reason">
+            In recognition of the laughter, the shared struggles, the late-night coding sessions, 
+            and the unbreakable bond we formed. You made the journey unforgettable, and I am 
+            honored to call you my friends.
+          </p>
+
+          <div class="cert-footer">
+            <div class="cert-sig-block">
+              <p class="cert-sig-title" style="margin-bottom: 5px;">Dated this</p>
+              <p class="cert-sig-name" id="cert-date" style="font-family: var(--serif); font-style: italic; font-size: 1.1rem; margin-bottom: 25px;">Graduation Day</p>
+              <div class="cert-sig-line"></div>
+              <p class="cert-sig-title">Date of Conferral</p>
+            </div>
+
+            <div class="cert-seal-wrapper">
+              <div class="ribbon ribbon-left"></div>
+              <div class="ribbon ribbon-right"></div>
+              <div class="cert-seal">
+                <span>Seal of<br/>True<br/>Friendship</span>
+                <span class="seal-year">2026</span>
+              </div>
+            </div>
+
+            <div class="cert-sig-block">
+              <p class="cert-sig-script">John N. Macharia</p>
+              <div class="cert-sig-line"></div>
+              <p class="cert-sig-name">John Ndegwa Macharia</p>
+              <p class="cert-sig-title">Your Friend & Brother</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script>
+    const dateEl = document.getElementById('cert-date');
+    if (dateEl) {
+      const today = new Date();
+      const options = { year: 'numeric', month: 'long', day: 'numeric' };
+      dateEl.textContent = today.toLocaleDateString('en-KE', options);
+    }
+  </script>
+</body>
+</html>

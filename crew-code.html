@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Crew Code · Our Pledge</title>
+<meta name="description" content="The unspoken rules and pledges of the Zetech crew." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>" />
+<link rel="stylesheet" href="css/style.css" />
+<style>
+  /* Custom styles for the Crew Code */
+  .code-scroll {
+    background: linear-gradient(180deg, #fdf8ec, #f7efdb);
+    border-radius: var(--radius);
+    border: 1px solid rgba(212, 175, 55, .55);
+    padding: clamp(40px, 6vw, 80px) clamp(24px, 5vw, 60px);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .55);
+    position: relative;
+    color: #2a2418;
+    margin-top: 40px;
+  }
+  .code-scroll::before {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(168, 132, 42, .3);
+    border-radius: calc(var(--radius) - 6px);
+    pointer-events: none;
+  }
+  .code-scroll h2 {
+    color: #5c4712;
+    text-align: center;
+    font-family: var(--serif);
+    margin-bottom: 40px;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+  }
+  .pledge-item {
+    margin-bottom: 30px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+  .pledge-number {
+    font-family: var(--serif);
+    font-size: 2rem;
+    color: #a8842a;
+    line-height: 1;
+  }
+  .pledge-text h3 {
+    color: #101a35;
+    font-family: var(--sans);
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .pledge-text p {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: #4a3e24;
+  }
+  .code-footer {
+    margin-top: 50px;
+    text-align: center;
+    border-top: 1px dashed rgba(168, 132, 42, .4);
+    padding-top: 30px;
+    font-family: var(--script);
+    font-size: 2.2rem;
+    color: #7a5f16;
+  }
+</style>
+</head>
+<body data-page="gratitude">
+
+  <div class="progress-bar"><span id="progress"></span></div>
+  <canvas id="stars" aria-hidden="true"></canvas>
+
+   <header class="nav">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">JN</span>
+      <span class="brand-text">John Ndegwa <em>Macharia</em></span>
+    </a>
+    
+    <!-- THE HAMBURGER BUTTON -->
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <!-- ADD id="nav-menu" TO THE NAV -->
+    <nav id="nav-menu">
+      <a href="index.html">Tribute</a>
+      <a href="journey.html">Journey</a>
+      <a href="crew-code.html">Crew Code</a>
+      <a href="next-chapter.html">Next Chapter</a>
+      <a href="inside-jokes.html">Inside Jokes</a>
+      <a href="connect.html">Connect</a>
+      <a href="certificate.html" class="nav-cta" style="background: transparent; border: 1px solid var(--gold); color: var(--gold-soft) !important;">🏆 Certificate</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" style="min-height: 40vh; padding-bottom: 20px;">
+      <p class="eyebrow reveal">Unspoken Rules</p>
+      <h1 class="reveal">The Crew Code</h1>
+      <p class="hero-sub reveal">
+        We didn't just survive Zetech; we thrived because we lived by a certain code. 
+        Here is our pledge.
+      </p>
+    </section>
+
+    <section class="section" style="padding-top: 20px;">
+      <div class="wrap narrow">
+        
+        <div class="code-scroll reveal">
+          <h2>Our Pledge to Each Other</h2>
+          
+          <div class="pledge-item">
+            <div class="pledge-number">I.</div>
+            <div class="pledge-text">
+              <h3>No Man Left Behind</h3>
+              <p>Whether it was a tough CAT, a broken piece of code, or just a bad day, we never let a brother or sister fight alone.</p>
+            </div>
+          </div>
+
+          <div class="pledge-item">
+            <div class="pledge-number">II.</div>
+            <div class="pledge-text">
+              <h3>A Bug Shared is a Bug Halved</h3>
+              <p>We didn't hoard knowledge. We shared notes, explained concepts, and fixed errors together at 2 AM. We win as a team.</p>
+            </div>
+          </div>
+
+          <div class="pledge-item">
+            <div class="pledge-number">III.</div>
+            <div class="pledge-text">
+              <h3>Keep the Energy High</h3>
+              <p>When the pressure of university life got too heavy, we reminded each other to breathe, to laugh, and to keep pushing.</p>
+            </div>
+          </div>
+
+          <div class="pledge-item">
+            <div class="pledge-number">IV.</div>
+            <div class="pledge-text">
+              <h3>Celebrate Every Win</h3>
+              <p>From passing a tough unit to landing an internship, we clapped for each other louder than anyone else.</p>
+            </div>
+          </div>
+
+          <div class="pledge-item">
+            <div class="pledge-number">V.</div>
+            <div class="pledge-text">
+              <h3>Beyond Zetech</h3>
+              <p>This code doesn't expire on graduation day. Wherever life takes us, the Zetech bond remains unbreakable.</p>
+            </div>
+          </div>
+
+          <div class="code-footer">
+            Signed in Brotherhood,<br />
+            John Ndegwa Macharia & The Crew
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap center">
+      <p class="footer-name">To My Zetech Friends</p>
+      <p class="footer-sub">Bound by the code.</p>
+      <p class="footer-copy">© <span id="year"></span> · Built with love.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

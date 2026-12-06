@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asante Sana. Wall of Gratitude</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Asante Sana · Wall of Gratitude</title>
+<meta name="description" content="A wall of gratitude for my Zetech friends." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>" />
+<link rel="stylesheet" href="css/style.css" />
+<style>
+    /* Gratetitude wall specifi styles */
+    .gratitude-wall{
+        display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+     gap: 25px;
+     margin-top: 50px;
+
+    }
+    .gratitude-card {
+        background: linear-gradient(160deg, rgba(255,255,255,.05), rgba(255,255,255,.01));
+        border: 1px solid rgba(212, 175, 55, 0.2);
+        border-radius: var(--radius);
+        padding: 30px;
+        position:relative;
+        transition: transform 0.4s, border-color 0.4s, box-shadow 0.4s;
+    }
+    .gratitude-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(212,175,55,0.6);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+
+    }
+    .gratitude-card::before {
+        content: '"';
+        top: 10px;
+        left:20px;
+        font-family: var(--serif);
+        font-size: 4rem;
+        line-height: 1;
+
+
+    }
+    .gratitude-card h3 {
+        color: var(--gold-soft);
+        font-size: 1.15rem;
+        margin-bottom: 12px;
+        position: relative;
+        z-index: 1;
+
+    }
+    .gratitude-card p {
+        margin: 0;
+        color: var(--ink-soft);
+        font-size: 0.95rem;
+        line-height: 1.6;
+        position: relative;
+        z-index: 1;
+
+
+    }
+    .asante-title {
+        font-family: var(--script);
+        font-size: clamp(3rem, 6vw, 5rem);
+        color: var(--gold);
+        margin: 0 0 10px;
+
+    }
+
+</style>
+</head>
+<body data-page="gratitude">
+    <div class="progress-bar"><span id="progress"></span></div>
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <header class="nav">
+     <header class="nav">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">JN</span>
+      <span class="brand-text">John Ndegwa <em>Macharia</em></span>
+    </a>
+    
+    <!-- THE HAMBURGER BUTTON -->
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <!-- ADD id="nav-menu" TO THE NAV -->
+    <nav id="nav-menu">
+      <a href="index.html">Tribute</a>
+      <a href="journey.html">Journey</a>
+      <a href="crew-code.html">Crew Code</a>
+      <a href="next-chapter.html">Next Chapter</a>
+      <a href="inside-jokes.html">Inside Jokes</a>
+      <a href="connect.html">Connect</a>
+      <a href="certificate.html" class="nav-cta" style="background: transparent; border: 1px solid var(--gold); color: var(--gold-soft) !important;">🏆 Certificate</a>
+    </nav>
+  </header>
+    <main>
+        <section class="hero" style="min-height:40vh; padding-bottom: 200px;">
+            <p class="eyebrow reveal">A Wall Of Appreciation.</p>
+            <h1 class="asante-tile reveal">Asante Sana</h1>
+            <p class="hero-sub reveal">
+                Thank you for every laugh, every lesson and every memory.
+                Here is a wall of gratitude for mements that made Zetech unforgettable.
+            </p>
+        </section>
+        <section classs="section" style="padding-top:20px;">
+        <div class="wrap">
+        <div class="gratitude-wall">
+            <div class="gratitude-card reveal">
+                <h3>For the Laughs</h3>
+                <p>Thank you for making the stressful day lighter. The jokes, the memes and banter kept us all same
+                    when the workload got creazy.
+                </p>
+
+            </div>
+            <div  class="gratitude-card reveal">
+                <h3>For the Teamwork</h3>
+                <p>We survived the group projects because we carried each other. Thank you for doing your part, sharing notes and helping me fix my bugs</p>
+            </div>
+        </div>
+        <div class="gratitude-card reveal">
+            <h3>For the late Night</h3>
+            <p>The library session the midnight coding, the shared energy drinks. We pushed each other to better,
+                and it paid off.
+            </p>
+        </div>
+        <div class="gratitude-card reveal">
+            <h3>For the Botherhood</h3>
+            <p>You are more than just  classmates.You are brothers and sisters I chose. Zetech brought us together for a reason</p>
+        </div>
+        <div class="gratitude-card reveal">
+            <h3>For the Tough Times</h3>
+            <p>When exams were hard and the code would not compile,
+                you reminded me to keep going. Thank you for being my support system.
+
+            </p>
+
+        </div>
+
+        </div>
+        <div class="center reveal" style="margin-top:60px";>
+           <p class="lead" style="font-family: var(--serif);
+           font-style: italic; color: var(--gold-soft);">
+           "I came to Zetech for the degree but I leave with a family."
+           </p>
+        </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="wrap-center">
+        <p class="footer-name">To My Zetech Friends</p>
+        <p class="footer">© <span id="year"></span>Built with love</p>
+        </div>
+    </footer>
+    <script src="js/main.js"></script>
+</body>
+</html>

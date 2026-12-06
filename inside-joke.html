@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Inside Jokes & Memories</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>😂</text></svg>" />
+<link rel="stylesheet" href="css/style.css" />
+<style>
+  .memory-box {
+    background: linear-gradient(160deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .01));
+    border: 2px dashed rgba(212, 175, 55, 0.5);
+    border-radius: var(--radius);
+    padding: 50px 30px;
+    text-align: center;
+    max-width: 700px;
+    margin: 40px auto;
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #memory-display {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    color: var(--gold-soft);
+    font-style: italic;
+    transition: opacity 0.3s ease;
+  }
+</style>
+</head>
+<body data-page="gratitude">
+
+  <div class="progress-bar"><span id="progress"></span></div>
+  <canvas id="stars" aria-hidden="true"></canvas>
+
+  <  <header class="nav">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">JN</span>
+      <span class="brand-text">John Ndegwa <em>Macharia</em></span>
+    </a>
+    
+    <!-- THE HAMBURGER BUTTON -->
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <!-- ADD id="nav-menu" TO THE NAV -->
+    <nav id="nav-menu">
+      <a href="index.html">Tribute</a>
+      <a href="journey.html">Journey</a>
+      <a href="crew-code.html">Crew Code</a>
+      <a href="next-chapter.html">Next Chapter</a>
+      <a href="inside-jokes.html">Inside Jokes</a>
+      <a href="connect.html">Connect</a>
+      <a href="certificate.html" class="nav-cta" style="background: transparent; border: 1px solid var(--gold); color: var(--gold-soft) !important;">🏆 Certificate</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" style="min-height: 50vh; padding-bottom: 20px;">
+      <p class="eyebrow reveal">The Lighter Side</p>
+      <h1 class="reveal">Inside Jokes</h1>
+      <p class="hero-sub reveal">
+        Only us will understand. Click the button below to generate a random memory from our time at Zetech.
+      </p>
+    </section>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="wrap center">
+        
+        <div class="memory-box reveal">
+          <p id="memory-display">Click the button to remember...</p>
+        </div>
+
+        <button id="generate-memory" class="btn btn-gold reveal" style="font-size: 1rem;">
+          🎲 Generate a Memory
+        </button>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap center">
+      <p class="footer-name">To My Zetech Friends</p>
+      <p class="footer-sub">Making memories since Day One.</p>
+      <p class="footer-copy">© <span id="year"></span> · Built with love.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/memories.js"></script> <!-- Loading the new JS file -->
+</body>
+</html>
